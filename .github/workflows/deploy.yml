@@ -18,11 +18,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Download repository source
+        run: |
+          curl --fail --location --retry 3 \
+            https://codeload.github.com/elayconcepts/elayconcepts-sync-music-room-live/zip/refs/heads/main \
+            --output source.zip
+          unzip -q source.zip
+          shopt -s dotglob
+          mv elayconcepts-sync-music-room-live-main/* .
+          rm -rf elayconcepts-sync-music-room-live-main source.zip
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
